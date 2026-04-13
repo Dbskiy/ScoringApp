@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package credit.application.v1;
+
+option go_package = "gen/genproto/application;applicationpb";
+
+message CreateApplicationRequest {
+  double credit_amount = 1;
+  int32 credit_term_years = 2;
+  string purpose = 3;
+  string full_name = 4;
+  string phone = 5;
+  bool consent = 6;
+
+  string passport = 7;
+  string birth_date = 8;
+  string birth_place = 9;
+  string department_code = 10;
+  string issue_date = 11;
+  string issued_by = 12;
+  string postal_code = 13;
+  string region = 14;
+  string street = 15;
+  string house = 16;
+  string building = 17;
+  string apartment = 18;
+
+  string employment_type = 19;
+  string organization = 20;
+  string position = 21;
+  int32 experience_years = 22;
+  int32 experience_months = 23;
+  int32 experience_days = 24;
+  string work_address = 25;
+
+  double monthly_income = 26;
+  string family_status = 27;
+  string snils = 28;
+  string education = 29;
+}
+
+message CreateApplicationResponse {
+  string application_id = 1;
+  string application_number = 2;
+  string status = 3;
+}
+
+message GetMyApplicationByIdRequest {
+  string application_id = 1;
+}
+
+message CreditApplication {
+  string id = 1;
+  string application_number = 2;
+  string status = 3;
+  string created_at = 4;
+
+  double credit_amount = 5;
+  int32 credit_term_years = 6;
+  string purpose = 7;
+  string full_name = 8;
+  string phone = 9;
+
+  string passport = 10;
+  string birth_date = 11;
+  string birth_place = 12;
+  string department_code = 13;
+  string issue_date = 14;
+  string issued_by = 15;
+  string postal_code = 16;
+  string region = 17;
+  string street = 18;
+  string house = 19;
+  string building = 20;
+  string apartment = 21;
+
+  string employment_type = 22;
+  string organization = 23;
+  string position = 24;
+  int32 experience_years = 25;
+  int32 experience_months = 26;
+  int32 experience_days = 27;
+  string work_address = 28;
+
+  double monthly_income = 29;
+  string family_status = 30;
+  string snils = 31;
+  string education = 32;
+
+  double default_probability = 33;
+  int32 score = 34;
+  string risk_category = 35;
+  string preliminary_decision = 36;
+}
+
+message GetMyApplicationByIdResponse {
+  CreditApplication application = 1;
+}
+
+message ListMyApplicationsRequest {}
+
+message ApplicationListItem {
+  string id = 1;
+  string application_number = 2;
+  string created_at = 3;
+  string status = 4;
+  double credit_amount = 5;
+  int32 credit_term_years = 6;
+  string purpose = 7;
+}
+
+message ListMyApplicationsResponse {
+  repeated ApplicationListItem applications = 1;
+}
+
+service ApplicationService {
+  rpc CreateApplication(CreateApplicationRequest) returns (CreateApplicationResponse);
+  rpc GetMyApplicationById(GetMyApplicationByIdRequest) returns (GetMyApplicationByIdResponse);
+  rpc ListMyApplications(ListMyApplicationsRequest) returns (ListMyApplicationsResponse);
+}

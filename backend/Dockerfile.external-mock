@@ -1,0 +1,20 @@
+FROM golang:1.24-alpine AS builder
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+
+RUN mkdir -p /out && go build -o /out/external-mock-bin ./external-mock/cmd/app
+
+FROM alpine:latest
+
+WORKDIR /app
+
+COPY --from=builder /out/external-mock-bin ./external-mock-bin
+
+EXPOSE 9091
+
+CMD ["./external-mock-bin"]

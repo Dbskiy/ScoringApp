@@ -1,0 +1,144 @@
+syntax = "proto3";
+
+package credit.operator.v1;
+
+option go_package = "gen/genproto/operator;operatorpb";
+
+message ListPendingApplicationsRequest {}
+
+message PendingApplicationItem {
+  string id = 1;
+  string application_number = 2;
+  string client_full_name = 3;
+  double credit_amount = 4;
+  int32 credit_term_years = 5;
+  string purpose = 6;
+  string status = 7;
+  string created_at = 8;
+}
+
+message ListPendingApplicationsResponse {
+  repeated PendingApplicationItem applications = 1;
+}
+
+message GetApplicationForOperatorRequest {
+  string application_id = 1;
+}
+
+message OperatorApplicationDetails {
+  string id = 1;
+  string application_number = 2;
+  string status = 3;
+  string created_at = 4;
+
+  double credit_amount = 5;
+  int32 credit_term_years = 6;
+  string purpose = 7;
+  string full_name = 8;
+  string phone = 9;
+
+  string passport = 10;
+  string birth_date = 11;
+  string birth_place = 12;
+  string department_code = 13;
+  string issue_date = 14;
+  string issued_by = 15;
+  string postal_code = 16;
+  string region = 17;
+  string street = 18;
+  string house = 19;
+  string building = 20;
+  string apartment = 21;
+
+  string employment_type = 22;
+  string organization = 23;
+  string position = 24;
+  int32 experience_years = 25;
+  int32 experience_months = 26;
+  int32 experience_days = 27;
+  string work_address = 28;
+
+  double monthly_income = 29;
+  string family_status = 30;
+  string snils = 31;
+  string education = 32;
+
+  double default_probability = 33;
+  int32 score = 34;
+  string risk_category = 35;
+  string preliminary_decision = 36;
+
+  string manual_verification_result = 37;
+}
+
+message GetApplicationForOperatorResponse {
+  OperatorApplicationDetails application = 1;
+}
+
+message SubmitManualVerificationRequest {
+  string application_id = 1;
+  string result = 2;
+  string comment = 3;
+}
+
+message SubmitManualVerificationResponse {
+  string message = 1;
+}
+
+message SubmitApplicationDecisionRequest {
+  string application_id = 1;
+  string decision = 2;
+  string comment = 3;
+}
+
+message SubmitApplicationDecisionResponse {
+  string message = 1;
+  string status = 2;
+}
+
+message ListReportsRequest {}
+
+message ReportListItem {
+  string application_id = 1;
+  string application_number = 2;
+  string client_full_name = 3;
+  string status = 4;
+  int32 score = 5;
+  string risk_category = 6;
+  string decision = 7;
+  string created_at = 8;
+}
+
+message ListReportsResponse {
+  repeated ReportListItem reports = 1;
+}
+
+message GetReportByApplicationIdRequest {
+  string application_id = 1;
+}
+
+message ReportDetails {
+  string application_id = 1;
+  string application_number = 2;
+  string client_full_name = 3;
+  string status = 4;
+  int32 score = 5;
+  string risk_category = 6;
+  string decision = 7;
+  string operator_comment = 8;
+  string decision_time = 9;
+  string generated_at = 10;
+}
+
+message GetReportByApplicationIdResponse {
+  ReportDetails report = 1;
+}
+
+service OperatorService {
+  rpc ListPendingApplications(ListPendingApplicationsRequest) returns (ListPendingApplicationsResponse);
+  rpc GetApplicationForOperator(GetApplicationForOperatorRequest) returns (GetApplicationForOperatorResponse);
+  rpc SubmitManualVerification(SubmitManualVerificationRequest) returns (SubmitManualVerificationResponse);
+  rpc SubmitApplicationDecision(SubmitApplicationDecisionRequest) returns (SubmitApplicationDecisionResponse);
+  rpc ListReports(ListReportsRequest) returns (ListReportsResponse);
+  rpc GetReportByApplicationId(GetReportByApplicationIdRequest) returns (GetReportByApplicationIdResponse);
+}

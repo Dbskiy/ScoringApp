@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package credit.ml.v1;
+
+option go_package = "gen/genproto/ml;mlpb";
+
+message PredictRequest {
+  double age_days = 1;
+  double monthly_income = 2;
+  string employment_type = 3;
+  double employment_days = 4;
+  string education_level = 5;
+  string family_status = 6;
+  double credit_amount = 7;
+  double monthly_payment = 8;
+  double goods_price = 9;
+
+  double bureau_loans_count = 10;
+  double bureau_active_loans = 11;
+  double bureau_total_credit_sum = 12;
+  double bureau_total_debt = 13;
+  double bureau_total_overdue = 14;
+}
+
+message PredictResponse {
+  double default_probability = 1;
+  int32 score = 2;
+  string risk_category = 3;
+  string preliminary_decision = 4;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  bool model_loaded = 2;
+  int32 features_count = 3;
+}
+
+service MLService {
+  rpc Predict(PredictRequest) returns (PredictResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}

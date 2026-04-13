@@ -1,0 +1,44 @@
+app:
+  name: "credit-backend-test"
+  env: "test"
+
+grpc:
+  host: "0.0.0.0"
+  port: 50051
+
+postgres:
+  host: "localhost"
+  port: 5432
+  database: "credit_test_db"
+  user: "postgres"
+  password: "postgres"
+  ssl_mode: "disable"
+  max_open_conns: 10
+  min_conns: 1
+  max_conn_lifetime: 30m
+
+jwt:
+  secret: "test-secret-key"
+  access_token_ttl: 15m
+  refresh_token_ttl: 168h
+  access_token_issuer: "credit-backend-access"
+  refresh_token_issuer: "credit-backend-refresh"
+
+ml:
+  address: "127.0.0.1:50052"
+  timeout: 5s
+
+sms_aero:
+  enabled: false
+  email: ""
+  api_key: ""
+  sender_name: ""
+  timeout: 5s
+
+external:
+  mvd_address: "127.0.0.1:9091"
+  fssp_address: "127.0.0.1:9091"
+  bankruptcy_address: "127.0.0.1:9091"
+  fns_address: "127.0.0.1:9091"
+  bki_address: "127.0.0.1:9091"
+  timeout: 3s

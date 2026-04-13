@@ -1,0 +1,16 @@
+{
+  "age_days": -11500,
+  "monthly_income": 100000.0,
+  "employment_type": "Working",
+  "employment_days": -1200,
+  "education_level": "Secondary / secondary special",
+  "family_status": "Married",
+  "credit_amount": 480000.0,
+  "monthly_payment": 21000.0,
+  "goods_price": 450000.0,
+  "bureau_loans_count": 5,
+  "bureau_active_loans": 2,
+  "bureau_total_credit_sum": 450000.0,
+  "bureau_total_debt": 140000.0,
+  "bureau_total_overdue": 8000.0
+}

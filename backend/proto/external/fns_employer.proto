@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package credit.external.fns.v1;
+
+option go_package = "gen/genproto/external/fns;fnspb";
+
+message CheckEmployerRequest {
+  string organization_name = 1;
+  string employment_type = 2;
+}
+
+message CheckEmployerResponse {
+  bool organization_found = 1;
+  bool organization_active = 2;
+  string status_text = 3;
+  double tax_debt_total = 4;
+  int32 employees_count_avg = 5;
+}
+
+service FNSEmployerService {
+  rpc CheckEmployer(CheckEmployerRequest) returns (CheckEmployerResponse);
+}

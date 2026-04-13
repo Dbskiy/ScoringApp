@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package credit.external.mvd.v1;
+
+option go_package = "gen/genproto/external/mvd;mvdpb";
+
+message CheckPassportRequest {
+  string passport_series = 1;
+  string passport_number = 2;
+}
+
+message CheckPassportResponse {
+  bool passport_valid = 1;
+  int32 status_code = 2;
+  string status_text = 3;
+  string raw_info = 4;
+}
+
+service MVDService {
+  rpc CheckPassport(CheckPassportRequest) returns (CheckPassportResponse);
+}

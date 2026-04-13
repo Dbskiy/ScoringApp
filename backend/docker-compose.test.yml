@@ -1,0 +1,18 @@
+services:
+  postgres-test:
+    image: postgres:16
+    container_name: scoring-postgres-test
+    environment:
+      POSTGRES_DB: credit_test_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d credit_test_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s

@@ -1,0 +1,16 @@
+{
+  "age_days": -8000,
+  "monthly_income": 45000.0,
+  "employment_type": "Unemployed",
+  "employment_days": 0,
+  "education_level": "Lower secondary",
+  "family_status": "Single / not married",
+  "credit_amount": 700000.0,
+  "monthly_payment": 35000.0,
+  "goods_price": 650000.0,
+  "bureau_loans_count": 7,
+  "bureau_active_loans": 4,
+  "bureau_total_credit_sum": 700000.0,
+  "bureau_total_debt": 420000.0,
+  "bureau_total_overdue": 70000.0
+}

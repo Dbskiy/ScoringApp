@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: credit_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d credit_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  external-mock:
+    build:
+      context: .
+      dockerfile: Dockerfile.external-mock
+    container_name: scoring-external-mock
+    ports:
+      - "9091:9091"
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: "C:/Users/User/PycharmProjects/ScoringModel"
+      dockerfile: Dockerfile
+    container_name: scoring-ml
+    ports:
+      - "50052:50052"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scoring-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+      external-mock:
+        condition: service_started
+    ports:
+      - "50051:50051"
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    container_name: scoring-gateway
+    depends_on:
+      backend:
+        condition: service_started
+    environment:
+      BACKEND_ADDR: backend:50051
+      GATEWAY_ADDR: :8080
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: "D:/ScoringSys/ui/frontend"
+      dockerfile: Dockerfile
+    container_name: scoring-frontend
+    depends_on:
+      gateway:
+        condition: service_started
+    environment:
+      VITE_API_URL: http://localhost:8080/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - "D:/ScoringSys/ui/frontend:/app"
+      - /app/node_modules
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
